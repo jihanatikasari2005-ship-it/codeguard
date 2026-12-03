@@ -165,16 +165,16 @@ st.markdown("""
 ========================================== */
 
 .stApp {
-    background: #F4A6A6;
+    background: var(--cg-bg);
     color: var(--cg-text);
 }
 
 [data-testid="stAppViewContainer"] {
-    background: #F4A6A6;
+    background: var(--cg-bg);
 }
 
 [data-testid="stMain"] {
-    background: #F4A6A6;
+    background: var(--cg-bg);
 }
 
 [data-testid="stMainBlockContainer"] {
@@ -184,7 +184,7 @@ st.markdown("""
 }
 
 [data-testid="stHeader"] {
-    background: #F4A6A6;
+    background: rgba(243, 247, 250, 0.95);
 }
 
 
