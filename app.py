@@ -165,16 +165,16 @@ st.markdown("""
 ========================================== */
 
 .stApp {
-    background: var(--cg-bg);
+    background: #F4A6A6;
     color: var(--cg-text);
 }
 
 [data-testid="stAppViewContainer"] {
-    background: var(--cg-bg);
+    background: #F4A6A6;
 }
 
 [data-testid="stMain"] {
-    background: var(--cg-bg);
+    background: #F4A6A6;
 }
 
 [data-testid="stMainBlockContainer"] {
@@ -184,7 +184,7 @@ st.markdown("""
 }
 
 [data-testid="stHeader"] {
-    background: rgba(243, 247, 250, 0.95);
+    background: #F4A6A6;
 }
 
 
@@ -227,7 +227,7 @@ st.markdown("""
 /* Menu belum dipilih */
 [data-testid="stSidebar"] .stButton > button {
     background: transparent !important;
-    color: ##FFC0CB !important;
+    color: ##FFFFFF !important;
     border: 1px solid transparent !important;
     border-radius: 9px !important;
 }
