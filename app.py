@@ -227,7 +227,7 @@ st.markdown("""
 /* Menu belum dipilih */
 [data-testid="stSidebar"] .stButton > button {
     background: transparent !important;
-    color: #FFFFFF !important;
+    color: ##FFC0CB !important;
     border: 1px solid transparent !important;
     border-radius: 9px !important;
 }
