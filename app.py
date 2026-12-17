@@ -2041,7 +2041,11 @@ else:
     st.write("Pratinjau data yang akan diimpor:")
     st.dataframe(incoming.head(20), use_container_width=True, hide_index=True)
     
-    if st.button("Impor / perbarui master ICD-10", type="primary"):
+    if st.button(
+    "Impor / perbarui master ICD-10",
+    type="primary",
+    key="btn_import_master_icd10"
+):
         saved = 0
         with connect() as c:
             for _, row in incoming.iterrows():
