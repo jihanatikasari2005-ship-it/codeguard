@@ -1984,7 +1984,7 @@ if incoming is None:
     raise ValueError(
         f"Encoding CSV tidak dikenali: {last_error}"
     )
-            required = {"code","description"}
+required = {"code","description"}
             if not required.issubset(set(incoming.columns)):
                 st.error("Kolom wajib CSV: code dan description. Kolom synonyms bersifat opsional; pisahkan sinonim dengan titik koma (;).")
             else:
