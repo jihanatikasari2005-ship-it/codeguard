@@ -2057,7 +2057,3 @@ else:
                         (code,desc,syn,"Impor pengguna",datetime.now().isoformat(timespec="seconds")))
                     saved += 1
         st.success(f"{saved} kode berhasil ditambahkan/diperbarui. Jalankan audit kembali untuk memakai master terbaru.")
-        except Exception as exc:
-            st.error(f"CSV tidak dapat dibaca: {exc}")
-
-
