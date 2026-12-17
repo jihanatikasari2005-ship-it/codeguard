@@ -2034,8 +2034,8 @@ else:  # Master ICD-10
             # Pertahankan proses import Anda yang sudah ada di sini
             pass
 
-    except Exception as e:
-        st.error(f"CSV tidak dapat dibaca: {e}")
+    except Exception as exc:
+            st.error(f"CSV tidak dapat dibaca: {exc}")
 
 incoming = None
 last_error = None
