@@ -1397,20 +1397,6 @@ page = st.session_state.get(
 # Menyimpan status tampilan dokumen
 if "show_pdf_view" not in st.session_state:
     st.session_state.show_pdf_view = False
-    
-if page=="Dashboard":
-    d=data(); n=len(d)
-    a,b,c,e,f=st.columns(5)
-    a.metric("Total audit",n)
-    for col,cat in zip([b,c,e],["Risiko rendah","Risiko sedang","Risiko tinggi"]):
-        col.metric(cat,int((d.category==cat).sum()) if n else 0)
-    f.metric("Menunggu verifikasi",int((d.status=="Menunggu verifikasi").sum()) if n else 0)
-    if n:
-        st.subheader("Distribusi risiko"); st.bar_chart(d.category.value_counts())
-        st.subheader("Audit terbaru")
-        display_cols=[x for x in ["rm","patient","visit_id","visit_number","service_date","diagnosis_primary","icd_primary","completeness_score","consistency_score","status"] if x in d.columns]
-        st.dataframe(d[display_cols],use_container_width=True,hide_index=True)
-    else: st.info("Belum ada data. Tambahkan melalui Input Data & Analisis.")
 
     # =========================
 # HALAMAN PROFIL PENGGUNA
