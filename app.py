@@ -352,6 +352,21 @@ p, label {
 }
 
 
+/* Memastikan tulisan tombol unduh terlihat putih */
+.stDownloadButton > button,
+.stDownloadButton > button p,
+.stDownloadButton > button span {
+    color: #FFFFFF !important;
+}
+
+/* Warna tulisan saat tombol unduh diarahkan kursor */
+.stDownloadButton > button:hover,
+.stDownloadButton > button:hover p,
+.stDownloadButton > button:hover span {
+    color: #FFFFFF !important;
+}
+
+
 /* ==========================================
    7. INPUT DAN TEXTAREA
 ========================================== */
