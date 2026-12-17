@@ -2035,10 +2035,10 @@ if incoming is None:
         f"Encoding CSV tidak dikenali: {last_error}"
     )
 required = {"code","description"}
-            if not required.issubset(set(incoming.columns)):
-                st.error("Kolom wajib CSV: code dan description. Kolom synonyms bersifat opsional; pisahkan sinonim dengan titik koma (;).")
-            else:
-                st.write("Pratinjau data yang akan diimpor:")
+if not required.issubset(set(incoming.columns)):
+    st.error("Kolom wajib CSV: code dan description. Kolom synonyms bersifat opsional; pisahkan sinonim dengan titik koma (;).")
+else:
+    st.write("Pratinjau data yang akan diimpor:")
                 st.dataframe(incoming.head(20), use_container_width=True, hide_index=True)
                 if st.button("Impor / perbarui master ICD-10", type="primary"):
                     saved = 0
