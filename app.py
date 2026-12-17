@@ -2017,22 +2017,6 @@ else:  # Master ICD-10
         except Exception as exc:
             st.error(f"CSV tidak dapat dibaca: {exc}")
 
-        if incoming is None:
-            raise ValueError(
-                f"Encoding CSV tidak dikenali: {last_error}"
-            )
-
-        # Lanjutkan kode validasi kolom dan proses import
-        required = {"code", "description"}
-        if not required.issubset(incoming.columns):
-            st.error("CSV harus memiliki kolom code dan description.")
-        else:
-            # Pertahankan proses import Anda yang sudah ada di sini
-            pass
-
-    except Exception as exc:
-            st.error(f"CSV tidak dapat dibaca: {exc}")
-
 incoming = None
 last_error = None
 
