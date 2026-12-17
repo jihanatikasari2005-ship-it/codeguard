@@ -284,31 +284,63 @@ p, label {
 }
 
 
+/* ===
 /* ==========================================
    5. KARTU METRIK DASHBOARD
 ========================================== */
 
-[data-testid="stMetric"] {
-    background: var(--cg-white);
-    border: 1px solid var(--cg-border);
+/* TOTAL AUDIT - BIRU */
+[data-testid="stHorizontalBlock"] > div:nth-child(1) [data-testid="stMetric"] {
+    background: #E3F2FD;
+    border: 1px solid #90CAF9;
+    border-left: 5px solid #1976D2;
     border-radius: 15px;
     padding: 18px 20px;
-    box-shadow: 0 4px 14px rgba(16,42,67,0.05);
-    transition: all 0.2s ease;
 }
 
-[data-testid="stMetric"]:hover {
-    border-color: var(--cg-mint);
-    box-shadow: 0 6px 18px rgba(16,42,67,0.09);
-    transform: translateY(-2px);
+/* RISIKO RENDAH - HIJAU */
+[data-testid="stHorizontalBlock"] > div:nth-child(2) [data-testid="stMetric"] {
+    background: #E8F5E9;
+    border: 1px solid #A5D6A7;
+    border-left: 5px solid #2E7D32;
+    border-radius: 15px;
+    padding: 18px 20px;
 }
 
+/* RISIKO SEDANG - ORANYE */
+[data-testid="stHorizontalBlock"] > div:nth-child(3) [data-testid="stMetric"] {
+    background: #FFF3E0;
+    border: 1px solid #FFCC80;
+    border-left: 5px solid #EF6C00;
+    border-radius: 15px;
+    padding: 18px 20px;
+}
+
+/* RISIKO TINGGI - MERAH */
+[data-testid="stHorizontalBlock"] > div:nth-child(4) [data-testid="stMetric"] {
+    background: #FFEBEE;
+    border: 1px solid #EF9A9A;
+    border-left: 5px solid #C62828;
+    border-radius: 15px;
+    padding: 18px 20px;
+}
+
+/* MENUNGGU VERIFIKASI - UNGU */
+[data-testid="stHorizontalBlock"] > div:nth-child(5) [data-testid="stMetric"] {
+    background: #F3E5F5;
+    border: 1px solid #CE93D8;
+    border-left: 5px solid #7B1FA2;
+    border-radius: 15px;
+    padding: 18px 20px;
+}
+
+/* WARNA LABEL DAN ANGKA */
 [data-testid="stMetricLabel"] {
-    color: var(--cg-muted) !important;
+    color: #455A64 !important;
 }
 
 [data-testid="stMetricValue"] {
-    color: var(--cg-navy) !important;
+    color: #263238 !important;
     font-weight: 800;
 }
 
@@ -316,6 +348,12 @@ p, label {
     font-weight: 600;
 }
 
+/* EFEK HOVER */
+[data-testid="stMetric"]:hover {
+    box-shadow: 0 6px 18px rgba(16,42,67,0.10);
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+}
 
 /* ==========================================
    6. TOMBOL UTAMA
