@@ -2039,22 +2039,24 @@ if not required.issubset(set(incoming.columns)):
     st.error("Kolom wajib CSV: code dan description. Kolom synonyms bersifat opsional; pisahkan sinonim dengan titik koma (;).")
 else:
     st.write("Pratinjau data yang akan diimpor:")
-                st.dataframe(incoming.head(20), use_container_width=True, hide_index=True)
-                if st.button("Impor / perbarui master ICD-10", type="primary"):
-                    saved = 0
-                    with connect() as c:
-                        for _, row in incoming.iterrows():
-                            code = re.sub(r"\s+", "", str(row["code"]).upper())
-                            desc = str(row["description"]).strip()
-                            syn = str(row.get("synonyms","")).strip()
-                            if re.fullmatch(r"[A-Z][0-9]{2}(?:\.[A-Z0-9]{1,4})?", code) and desc:
-                                c.execute("""INSERT INTO icd10_master(code,description,synonyms,source,updated)
-                                    VALUES(?,?,?,?,?)
-                                    ON CONFLICT(code) DO UPDATE SET description=excluded.description,
-                                    synonyms=excluded.synonyms,source=excluded.source,updated=excluded.updated""",
-                                    (code,desc,syn,"Impor pengguna",datetime.now().isoformat(timespec="seconds")))
-                                saved += 1
-                    st.success(f"{saved} kode berhasil ditambahkan/diperbarui. Jalankan audit kembali untuk memakai master terbaru.")
+    st.dataframe(incoming.head(20), use_container_width=True, hide_index=True)
+    
+    if st.button("Impor / perbarui master ICD-10", type="primary"):
+        saved = 0
+        with connect() as c:
+            for _, row in incoming.iterrows():
+                code = re.sub(r"\s+", "", str(row["code"]).upper())
+                desc = str(row["description"]).strip()
+                syn = str(row.get("synonyms","")).strip()
+                
+                if re.fullmatch(r"[A-Z][0-9]{2}(?:\.[A-Z0-9]{1,4})?", code) and desc:
+                   c.execute("""INSERT INTO icd10_master(code,description,synonyms,source,updated)
+                        VALUES(?,?,?,?,?)
+                        ON CONFLICT(code) DO UPDATE SET description=excluded.description,
+                        synonyms=excluded.synonyms,source=excluded.source,updated=excluded.updated""",
+                        (code,desc,syn,"Impor pengguna",datetime.now().isoformat(timespec="seconds")))
+                    saved += 1
+        st.success(f"{saved} kode berhasil ditambahkan/diperbarui. Jalankan audit kembali untuk memakai master terbaru.")
         except Exception as exc:
             st.error(f"CSV tidak dapat dibaca: {exc}")
 
