@@ -2050,12 +2050,12 @@ else:
                 syn = str(row.get("synonyms","")).strip()
                 
                 if re.fullmatch(r"[A-Z][0-9]{2}(?:\.[A-Z0-9]{1,4})?", code) and desc:
-                   c.execute("""INSERT INTO icd10_master(code,description,synonyms,source,updated)
+                    c.execute("""INSERT INTO icd10_master(code,description,synonyms,source,updated)
                         VALUES(?,?,?,?,?)
                         ON CONFLICT(code) DO UPDATE SET description=excluded.description,
                         synonyms=excluded.synonyms,source=excluded.source,updated=excluded.updated""",
                         (code,desc,syn,"Impor pengguna",datetime.now().isoformat(timespec="seconds")))
-                        saved += 1
+                    saved += 1
         st.success(f"{saved} kode berhasil ditambahkan/diperbarui. Jalankan audit kembali untuk memakai master terbaru.")
         except Exception as exc:
             st.error(f"CSV tidak dapat dibaca: {exc}")
