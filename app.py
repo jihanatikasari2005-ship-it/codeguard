@@ -1935,7 +1935,26 @@ else:  # Master ICD-10
     uploaded_master = st.file_uploader("Impor master ICD-10 (CSV)", type=["csv"], key="master_icd_upload")
     if uploaded_master is not None:
         try:
-            incoming = pd.read_csv(uploaded_master).fillna("")
+            
+raw_csv = uploaded_master.getvalue()
+
+incoming = None
+last_error = None
+
+for encoding in ("utf-8-sig", "utf-16", "cp1252", "latin1"):
+    try:
+        incoming = pd.read_csv(
+            io.BytesIO(raw_csv),
+            encoding=encoding
+        ).fillna("")
+        break
+    except UnicodeDecodeError as exc:
+        last_error = exc
+
+if incoming is None:
+    raise ValueError(
+        f"Encoding CSV tidak dikenali: {last_error}"
+    )
             required = {"code","description"}
             if not required.issubset(set(incoming.columns)):
                 st.error("Kolom wajib CSV: code dan description. Kolom synonyms bersifat opsional; pisahkan sinonim dengan titik koma (;).")
