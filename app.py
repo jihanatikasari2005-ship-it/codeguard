@@ -1933,14 +1933,10 @@ else:  # Master ICD-10
     st.download_button("Unduh template CSV master ICD-10", template.to_csv(index=False).encode("utf-8-sig"),
                        "template_master_icd10.csv", "text/csv")
     uploaded_master = st.file_uploader("Impor master ICD-10 (CSV)", type=["csv"], key="master_icd_upload")
-            
-
     if uploaded_master is not None:
         try:
             raw_csv = uploaded_master.getvalue()
-
             incoming = None
-            last_error = None
 
             for encoding in ("utf-8-sig", "utf-16", "cp1252", "latin1"):
                 try:
