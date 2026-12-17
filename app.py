@@ -1936,7 +1936,38 @@ else:  # Master ICD-10
     if uploaded_master is not None:
         try:
             
-raw_csv = uploaded_master.getvalue()
+if uploaded_master is not None:
+    try:
+        raw_csv = uploaded_master.getvalue()
+
+        incoming = None
+        last_error = None
+
+        for encoding in ("utf-8-sig", "utf-16", "cp1252", "latin1"):
+            try:
+                incoming = pd.read_csv(
+                    io.BytesIO(raw_csv),
+                    encoding=encoding
+                ).fillna("")
+                break
+            except UnicodeDecodeError as exc:
+                last_error = exc
+
+        if incoming is None:
+            raise ValueError(
+                f"Encoding CSV tidak dikenali: {last_error}"
+            )
+
+        # Lanjutkan kode validasi kolom dan proses import
+        required = {"code", "description"}
+        if not required.issubset(incoming.columns):
+            st.error("CSV harus memiliki kolom code dan description.")
+        else:
+            # Pertahankan proses import Anda yang sudah ada di sini
+            pass
+
+    except Exception as e:
+        st.error(f"CSV tidak dapat dibaca: {e}")
 
 incoming = None
 last_error = None
